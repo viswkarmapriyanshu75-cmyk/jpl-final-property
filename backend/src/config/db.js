@@ -2,10 +2,10 @@ const mongoose = require("mongoose");
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect("mongodb://127.0.0.1:27017/rentalDB");
     console.log("MongoDB Connected");
-  } catch (error) {
-    console.error("MongoDB Error:", error.message);
+  } catch (err) {
+    console.error(err);
     process.exit(1);
   }
 };
